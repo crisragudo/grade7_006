@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 Computer Education - Weeks 15 & 16</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #4a5568;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.2em;
+        }
+
+        .lesson-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .week-title {
+            background: linear-gradient(90deg, #4299e1, #3182ce);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .objectives {
+            background: #e6fffa;
+            border-left: 5px solid #38b2ac;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .interactive-demo {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .demo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-table th, .demo-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .demo-table th {
+            background: #4299e1;
+            color: white;
+            font-weight: bold;
+        }
+
+        .demo-table tr:hover {
+            background: #f7fafc;
+        }
+
+        .button {
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+        }
+
+        .filter-section {
+            background: #fff5f5;
+            border: 2px solid #feb2b2;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .activity-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-title {
+            font-size: 1.8em;
+            color: #744210;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .quiz-question {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-options {
+            margin: 15px 0;
+        }
+
+        .quiz-options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .quiz-options label {
+            display: block;
+            padding: 8px;
+            margin: 5px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .quiz-options label:hover {
+            background: #f0f8ff;
+        }
+
+        .result {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .correct {
+            background: #c6f6d5;
+            color: #2f855a;
+            border: 2px solid #68d391;
+        }
+
+        .incorrect {
+            background: #fed7d7;
+            color: #c53030;
+            border: 2px solid #fc8181;
+        }
+
+        .ai-highlight {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .lesson-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖥️ Computer Education - Grade 7</h1>
+            <p><strong>2nd Quarter: Weeks 15 & 16</strong></p>
+            <p>Data Management & AI-Powered Analysis</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <!-- Week 15 Content -->
+        <div class="lesson-card">
+            <div class="week-title">
+                📊 Week 15: Sorting and Filtering Data in Spreadsheets
+            </div>
+            
+            <div class="objectives">
+                <h3>🎯 Learning Objectives:</h3>
+                <ul>
+                    <li>Learn to sort data alphabetically and numerically</li>
+                    <li>Apply filters to find specific information</li>
+                    <li>Understand AI anomaly detection concepts</li>
+                    <li>Practice with Filipino context examples</li>
+                </ul>
+            </div>
+
+            <h3>📚 Key Concepts:</h3>
+            <p><strong>Sorting:</strong> Arranging data in a specific order (A-Z, Z-A, or numerical)</p>
+            <p><strong>Filtering:</strong> Displaying only the data that meets certain criteria</p>
+            
+            <div class="ai-highlight">
+                <h4>🤖 AI Connection: Anomaly Detection</h4>
+                <p>AI can automatically spot unusual patterns or errors in data - like a grade that's much higher or lower than expected!</p>
+            </div>
+
+            <div class="interactive-demo">
+                <h4>📋 Interactive Demo: Student Data from Barangay San Jose</h4>
+                <table class="demo-table" id="studentTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Grade</th>
+                            <th>Barangay</th>
+                            <th>Favorite Subject</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Maria Santos</td>
+                            <td>13</td>
+                            <td>85</td>
+                            <td>San Jose</td>
+                            <td>Math</td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>12</td>
+                            <td>92</td>
+                            <td>Poblacion</td>
+                            <td>Science</td>
+                        </tr>
+                        <tr>
+                            <td>Ana Reyes</td>
+                            <td>13</td>
+                            <td>88</td>
+                            <td>San Jose</td>
+                            <td>English</td>
+                        </tr>
+                        <tr>
+                            <td>Pedro Garcia</td>
+                            <td>14</td>
+                            <td>76</td>
+                            <td>Maligaya</td>
+                            <td>Filipino</td>
+                        </tr>
+                        <tr>
+                            <td>Lisa Mendoza</td>
+                            <td>12</td>
+                            <td>95</td>
+                            <td>San Jose</td>
+                            <td>Computer</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div>
+                    <button class="button" onclick="sortByName()">Sort by Name (A-Z)</button>
+                    <button class="button" onclick="sortByGrade()">Sort by Grade (High-Low)</button>
+                    <button class="button" onclick="filterBySanJose()">Filter: San Jose Students</button>
+                    <button class="button" onclick="resetTable()">Reset Table</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 16 Content -->
+        <div class="lesson-card">
+            <div class="week-title">
+                📈 Week 16: Generating Reports and AI Data Visualization
+            </div>
+            
+            <div class="objectives">
+                <h3>🎯 Learning Objectives:</h3>
+                <ul>
+                    <li>Create simple reports from filtered data</li>
+                    <li>Understand AI-powered data visualization</li>
+                    <li>Generate summaries and insights</li>
+                    <li>Apply concepts to Filipino school context</li>
+                </ul>
+            </div>
+
+            <h3>📚 Key Concepts:</h3>
+            <p><strong>Reports:</strong> Organized presentation of specific data</p>
+            <p><strong>Data Visualization:</strong> Using charts and graphs to show data patterns</p>
+            
+            <div class="ai-highlight">
+                <h4>🤖 AI Connection: Automated Visualization</h4>
+                <p>AI tools can automatically generate relevant charts and summaries from raw data, making it easier to understand patterns and trends!</p>
+            </div>
+
+            <div class="filter-section">
+                <h4>📊 Report Generation Demo</h4>
+                <p>Click the buttons below to generate different reports:</p>
+                
+                <button class="button" onclick="generateClubReport()">Students by Club Participation</button>
+                <button class="button" onclick="generateGradeReport()">Grade Distribution Report</button>
+                <button class="button" onclick="generateBarangayReport()">Students by Barangay</button>
+                
+                <div id="reportOutput" style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px; min-height: 50px;">
+                    <em>Select a report type above to see the results...</em>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Activity Section -->
+        <div class="activity-section">
+            <div class="activity-title">
+                🎮 Interactive Learning Activity (50 minutes)
+            </div>
+            
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.1em;">
+                Test your understanding with this comprehensive quiz!
+            </p>
+
+            <!-- Quiz Questions -->
+            <div class="quiz-question">
+                <h4>Question 1: What does "sorting data alphabetically" mean?</h4>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="a"> A) Arranging data by color</label>
+                    <label><input type="radio" name="q1" value="b"> B) Arranging data from A to Z or Z to A</label>
+                    <label><input type="radio" name="q1" value="c"> C) Deleting unwanted data</label>
+                    <label><input type="radio" name="q1" value="d"> D) Adding new data entries</label>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h4>Question 2: Which feature would you use to show only students from "San Jose" barangay?</h4>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="a"> A) Sorting</label>
+                    <label><input type="radio" name="q2" value="b"> B) Filtering</label>
+                    <label><input type="radio" name="q2" value="c"> C) Deleting</label>
+                    <label><input type="radio" name="q2" value="d"> D) Copying</label>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h4>Question 3: How can AI help with data analysis?</h4>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q3" value="a"> A) By automatically spotting unusual patterns</label>
+                    <label><input type="radio" name="q3" value="b"> B) By generating charts automatically</label>
+                    <label><input type="radio" name="q3" value="c"> C) By creating data summaries</label>
+                    <label><input type="radio" name="q3" value="d"> D) All of the above</label>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h4>Question 4: What is a "report" in the context of data management?</h4>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q4" value="a"> A) A complaint about the data</label>
+                    <label><input type="radio" name="q4" value="b"> B) An organized presentation of specific data</label>
+                    <label><input type="radio" name="q4" value="c"> C) A backup copy of data</label>
+                    <label><input type="radio" name="q4" value="d"> D) A deleted file</label>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h4>Question 5: Practical Application - If you want to find all Grade 7 students who scored above 90, what would you do?</h4>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q5" value="a"> A) Sort by grade, then manually look for scores above 90</label>
+                    <label><input type="radio" name="q5" value="b"> B) Filter by grade level = 7 AND score > 90</label>
+                    <label><input type="radio" name="q5" value="c"> C) Delete all other records</label>
+                    <label><input type="radio" name="q5" value="d"> D) Create a new spreadsheet</label>
+                </div>
+            </div>
+
+            <button class="button" onclick="checkAnswers()" style="font-size: 1.2em; padding: 15px 30px; margin: 20px auto; display: block;">
+                ✅ Check My Answers
+            </button>
+
+            <div id="quizResults"></div>
+        </div>
+    </div>
+
+    <script>
+        // Student data for table manipulation
+        const originalData = [
+            {name: "Maria Santos", age: 13, grade: 85, barangay: "San Jose", subject: "Math"},
+            {name: "Juan Dela Cruz", age: 12, grade: 92, barangay: "Poblacion", subject: "Science"},
+            {name: "Ana Reyes", age: 13, grade: 88, barangay: "San Jose", subject: "English"},
+            {name: "Pedro Garcia", age: 14, grade: 76, barangay: "Maligaya", subject: "Filipino"},
+            {name: "Lisa Mendoza", age: 12, grade: 95, barangay: "San Jose", subject: "Computer"}
+        ];
+
+        let currentData = [...originalData];
+
+        // Update progress bar
+        let progress = 0;
+        function updateProgress(increment) {
+            progress += increment;
+            document.getElementById('progressBar').style.width = Math.min(progress, 100) + '%';
+        }
+
+        // Table manipulation functions
+        function updateTable(data) {
+            const tbody = document.querySelector('#studentTable tbody');
+            tbody.innerHTML = '';
+            
+            data.forEach(student => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = student.name;
+                row.insertCell(1).textContent = student.age;
+                row.insertCell(2).textContent = student.grade;
+                row.insertCell(3).textContent = student.barangay;
+                row.insertCell(4).textContent = student.subject;
+            });
+            updateProgress(5);
+        }
+
+        function sortByName() {
+            currentData.sort((a, b) => a.name.localeCompare(b.name));
+            updateTable(currentData);
+        }
+
+        function sortByGrade() {
+            currentData.sort((a, b) => b.grade - a.grade);
+            updateTable(currentData);
+        }
+
+        function filterBySanJose() {
+            const filtered = originalData.filter(student => student.barangay === "San Jose");
+            updateTable(filtered);
+        }
+
+        function resetTable() {
+            currentData = [...originalData];
+            updateTable(currentData);
+        }
+
+        // Report generation functions
+        function generateClubReport() {
+            const subjects = {};
+            originalData.forEach(student => {
+                subjects[student.subject] = (subjects[student.subject] || 0) + 1;
+            });
+            
+            let report = "<h4>📊 Students by Favorite Subject:</h4><ul>";
+            for (const [subject, count] of Object.entries(subjects)) {
+                report += `<li><strong>${subject}:</strong> ${count} students</li>`;
+            }
+            report += "</ul>";
+            
+            document.getElementById('reportOutput').innerHTML = report;
+            updateProgress(10);
+        }
+
+        function generateGradeReport() {
+            const grades = originalData.map(s => s.grade);
+            const average = (grades.reduce((a, b) => a + b, 0) / grades.length).toFixed(1);
+            const highest = Math.max(...grades);
+            const lowest = Math.min(...grades);
+            
+            const report = `
+                <h4>📈 Grade Distribution Report:</h4>
+                <p><strong>Average Grade:</strong> ${average}</p>
+                <p><strong>Highest Grade:</strong> ${highest}</p>
+                <p><strong>Lowest Grade:</strong> ${lowest}</p>
+                <p><strong>Total Students:</strong> ${grades.length}</p>
+            `;
+            
+            document.getElementById('reportOutput').innerHTML = report;
+            updateProgress(10);
+        }
+
+        function generateBarangayReport() {
+            const barangays = {};
+            originalData.forEach(student => {
+                barangays[student.barangay] = (barangays[student.barangay] || 0) + 1;
+            });
+            
+            let report = "<h4>🏘️ Students by Barangay:</h4><ul>";
+            for (const [barangay, count] of Object.entries(barangays)) {
+                report += `<li><strong>${barangay}:</strong> ${count} students</li>`;
+            }
+            report += "</ul>";
+            
+            document.getElementById('reportOutput').innerHTML = report;
+            updateProgress(10);
+        }
+
+        // Quiz functionality
+        function checkAnswers() {
+            const answers = {
+                q1: 'b',
+                q2: 'b', 
+                q3: 'd',
+                q4: 'b',
+                q5: 'b'
+            };
+
+            let score = 0;
+            let results = "<h3>📊 Quiz Results:</h3>";
+            
+            for (const [question, correctAnswer] of Object.entries(answers)) {
+                const userAnswer = document.querySelector(`input[name="${question}"]:checked`);
+                if (userAnswer && userAnswer.value === correctAnswer) {
+                    score++;
+                    results += `<div class="result correct">Question ${question.slice(1)}: ✅ Correct!</div>`;
+                } else {
+                    results += `<div class="result incorrect">Question ${question.slice(1)}: ❌ Incorrect. Correct answer: ${getAnswerText(question, correctAnswer)}</div>`;
+                }
+            }
+            
+            const percentage = (score / 5 * 100).toFixed(0);
+            results += `<div style="text-align: center; margin: 20px 0; font-size: 1.3em;">
+                <strong>Final Score: ${score}/5 (${percentage}%)</strong>
+            </div>`;
+            
+            if (score >= 4) {
+                results += '<div class="result correct">🎉 Excellent work! You have mastered the concepts!</div>';
+            } else if (score >= 3) {
+                results += '<div class="result" style="background: #fef5e7; color: #744210; border: 2px solid #f6ad55;">👍 Good job! Review the missed concepts.</div>';
+            } else {
+                results += '<div class="result incorrect">📚 Keep studying! Review the lesson materials.</div>';
+            }
+            
+            document.getElementById('quizResults').innerHTML = results;
+            updateProgress(30);
+        }
+
+        function getAnswerText(question, answer) {
+            const answerTexts = {
+                q1: {b: "Arranging data from A to Z or Z to A"},
+                q2: {b: "Filtering"},
+                q3: {d: "All of the above"},
+                q4: {b: "An organized presentation of specific data"},
+                q5: {b: "Filter by grade level = 7 AND score > 90"}
+            };
+            return answerTexts[question][answer];
+        }
+
+        // Initialize progress
+        updateProgress(5);
+    </script>
+</body>
+</html>
